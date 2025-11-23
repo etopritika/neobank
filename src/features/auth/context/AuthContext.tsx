@@ -1,9 +1,10 @@
 import React, { createContext, useContext as useReactContext } from "react";
 import { useLoginWithEmail, usePrivy } from "@privy-io/expo";
-import {
-  useSignupWithPasskey,
-  useLoginWithPasskey,
-} from "@privy-io/expo/passkey";
+// TODO: Passkey authentication is currently disabled - not yet implemented for Android
+// import {
+//   useSignupWithPasskey,
+//   useLoginWithPasskey,
+// } from "@privy-io/expo/passkey";
 
 export interface AuthContextType {
   signOut: () => Promise<void>;
@@ -21,8 +22,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
 }) => {
   const { user, logout, isReady } = usePrivy();
   const { sendCode, loginWithCode } = useLoginWithEmail();
-  const { loginWithPasskey: privyLoginWithPasskey } = useLoginWithPasskey();
-  const { signupWithPasskey: privySignupWithPasskey } = useSignupWithPasskey();
+  // TODO: Passkey authentication is currently disabled - not yet implemented for Android
+  // const { loginWithPasskey: privyLoginWithPasskey } = useLoginWithPasskey();
+  // const { signupWithPasskey: privySignupWithPasskey } = useSignupWithPasskey();
 
   const signOut = async () => {
     try {
@@ -61,31 +63,62 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
     }
   };
 
+  // TODO: Passkey authentication is currently disabled - not yet implemented for Android
+  // Uncomment and implement when Privy SDK supports Android passkey authentication
   const loginWithPasskey = async () => {
-    if (!isReady) {
-      throw new Error("Privy is not ready yet");
-    }
+    throw new Error(
+      "Passkey authentication is currently disabled. Please use email authentication instead."
+    );
 
-    if (user) {
-      throw new Error("User is already authenticated");
-    }
+    // if (!isReady) {
+    //   throw new Error("Privy is not ready yet");
+    // }
 
-    try {
-      // Try to login with existing passkey first
-      await privyLoginWithPasskey({
-        relyingParty: "neobank.app",
-      });
-    } catch (loginError) {
-      // If login fails (e.g., no passkey exists), try to signup
-      try {
-        await privySignupWithPasskey({
-          relyingParty: "neobank.app",
-        });
-      } catch (signupError) {
-        console.error("Passkey authentication error:", signupError);
-        throw signupError;
-      }
-    }
+    // if (user) {
+    //   throw new Error("User is already authenticated");
+    // }
+
+    // try {
+    //   await privyLoginWithPasskey({
+    //     relyingParty: "neobank-passkeys-host.vercel.app",
+    //   });
+    // } catch (loginError: any) {
+    //   // Check if error is "not yet implemented" from Privy SDK
+    //   const errorMessage = loginError?.message || String(loginError) || "";
+    //   const isNotImplemented =
+    //     errorMessage.toLowerCase().includes("not yet implemented") ||
+    //     errorMessage.toLowerCase().includes("not implemented") ||
+    //     errorMessage.toLowerCase().includes("notimplemented");
+
+    //   if (isNotImplemented) {
+    //     throw new Error(
+    //       "Passkey authentication is not yet supported on Android. Please use email authentication instead."
+    //     );
+    //   }
+
+    //   // If login fails, try signup
+    //   try {
+    //     await privySignupWithPasskey({
+    //       relyingParty: "neobank-passkeys-host.vercel.app",
+    //     });
+    //   } catch (signupError: any) {
+    //     const signupErrorMessage =
+    //       signupError?.message || String(signupError) || "";
+    //     const isSignupNotImplemented =
+    //       signupErrorMessage.toLowerCase().includes("not yet implemented") ||
+    //       signupErrorMessage.toLowerCase().includes("not implemented") ||
+    //       signupErrorMessage.toLowerCase().includes("notimplemented");
+
+    //     if (isSignupNotImplemented) {
+    //       throw new Error(
+    //         "Passkey authentication is not yet supported on Android. Please use email authentication instead."
+    //       );
+    //     }
+
+    //     console.error("Passkey authentication error:", signupError);
+    //     throw signupError;
+    //   }
+    // }
   };
 
   const value: AuthContextType = {

@@ -46,7 +46,7 @@
     "web": {
       "favicon": "./assets/favicon.png"
     },
-    "plugins": ["expo-secure-store", "expo-web-browser", "expo-dev-client"],
+    "plugins": ["expo-secure-store", "expo-web-browser"],
     "extra": {
       "eas": {
         "projectId": "afd3f97b-ffe0-4931-8d09-58a7c2e334b9"

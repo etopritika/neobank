@@ -43,15 +43,4 @@ export const styles = StyleSheet.create({
     color: colors.textSecondary,
     fontStyle: "italic",
   },
-  logoutButton: {
-    backgroundColor: colors.buttonPrimary,
-    borderRadius: 8,
-    paddingHorizontal: 16,
-    paddingVertical: 8,
-  },
-  logoutButtonText: {
-    fontSize: 14,
-    fontWeight: "600",
-    color: colors.buttonPrimaryText,
-  },
 });

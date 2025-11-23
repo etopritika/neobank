@@ -84,7 +84,7 @@ export const CodeVerificationScreen: React.FC = () => {
               label="Verification Code"
               placeholder="Enter code"
               value={code}
-              onChangeText={setCode}
+              onChangeText={(text) => setCode(text.trim())}
               keyboardType="number-pad"
               autoCapitalize="none"
               autoComplete="sms-otp"

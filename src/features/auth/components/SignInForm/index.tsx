@@ -17,8 +17,9 @@ type SignInFormNavigationProp = NativeStackNavigationProp<
 
 export const SignInForm: React.FC = () => {
   const navigation = useNavigation<SignInFormNavigationProp>();
-  const { sendEmailCode, loginWithPasskey, isReady, isAuthenticated } =
-    useAuth();
+  const { sendEmailCode, isReady, isAuthenticated } = useAuth();
+  // TODO: Passkey authentication is currently disabled - not yet implemented for Android
+  // const { loginWithPasskey } = useAuth();
 
   const {
     control,
@@ -41,8 +42,9 @@ export const SignInForm: React.FC = () => {
     }
 
     try {
-      await sendEmailCode(data.email);
-      navigation.navigate("CodeVerification", { email: data.email });
+      const trimmedEmail = data.email.trim();
+      await sendEmailCode(trimmedEmail);
+      navigation.navigate("CodeVerification", { email: trimmedEmail });
     } catch (error) {
       Alert.alert(
         "Error",
@@ -51,17 +53,12 @@ export const SignInForm: React.FC = () => {
     }
   };
 
+  // TODO: Passkey authentication is currently disabled - not yet implemented for Android
   const handlePasskeySignIn = async () => {
-    try {
-      await loginWithPasskey();
-    } catch (error) {
-      Alert.alert(
-        "Error",
-        error instanceof Error
-          ? error.message
-          : "Failed to sign in with passkey"
-      );
-    }
+    Alert.alert(
+      "Passkey Authentication",
+      "Passkey authentication is currently disabled. Please use email authentication instead."
+    );
   };
 
   return (
@@ -75,7 +72,7 @@ export const SignInForm: React.FC = () => {
               label="Email"
               placeholder="Enter your email"
               value={value}
-              onChangeText={onChange}
+              onChangeText={(text) => onChange(text.trim())}
               onBlur={onBlur}
               keyboardType="email-address"
               autoCapitalize="none"
@@ -100,6 +97,7 @@ export const SignInForm: React.FC = () => {
         style={styles.buttonMargin}
       />
 
+      {/* TODO: Passkey authentication is currently disabled - not yet implemented for Android */}
       <View style={styles.divider}>
         <View style={styles.dividerLine} />
         <Text style={styles.dividerText}>OR</Text>
@@ -111,7 +109,7 @@ export const SignInForm: React.FC = () => {
         variant="secondary"
         size="large"
         onPress={handlePasskeySignIn}
-        disabled={!isReady}
+        disabled={true}
       />
     </View>
   );
