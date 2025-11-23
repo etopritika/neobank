@@ -15,7 +15,6 @@
     "ios": {
       "bundleIdentifier": "com.neobank.app",
       "supportsTablet": true,
-      "associatedDomains": ["webcredentials:neobank.app"],
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
       }
@@ -27,21 +26,7 @@
         "backgroundColor": "#ffffff"
       },
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false,
-      "intentFilters": [
-        {
-          "action": "VIEW",
-          "autoVerify": true,
-          "data": [
-            {
-              "scheme": "https",
-              "host": "neobank.app",
-              "pathPrefix": "/.well-known/assetlinks.json"
-            }
-          ],
-          "category": ["BROWSABLE", "DEFAULT"]
-        }
-      ]
+      "predictiveBackGestureEnabled": false
     },
     "web": {
       "favicon": "./assets/favicon.png"
